@@ -1,0 +1,28 @@
+{
+  "name": "Mill — Jiratt Naritchayakul",
+  "short_name": "Mill",
+  "theme_color": "#0B5A3E",
+  "background_color": "#FFFFFF",
+  "display": "standalone",
+  "start_url": "/mill-portfolio/",
+  "scope": "/mill-portfolio/",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "/mill-portfolio/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/mill-portfolio/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/mill-portfolio/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
