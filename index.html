@@ -313,6 +313,17 @@
   .skill p { font-size: 0.9rem; color: var(--muted); margin-top: 2px; line-height: 1.6; }
 
   /* ---------- Work ---------- */
+  #automation article:first-child {
+    grid-column: 1 / -1;
+    background: linear-gradient(115deg, var(--gold-soft), transparent), var(--black-2);
+  }
+  .auto-meta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; font-size: .85rem; font-weight: 500; color: var(--gold-light); margin-bottom: 8px;
+  }
+  .auto-meta span:last-child { background: var(--gold-soft); border-radius: 20px; padding: 3px 12px; }
+  #automation article:last-child .auto-meta span:last-child { color: var(--muted); background: transparent; border: 1px dashed currentColor; }
+  #automation p, #automation h3 { overflow-wrap: anywhere; }
   .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
   .work-card {
     background: var(--black-2); border: 1px solid var(--line); border-radius: var(--radius);
@@ -765,6 +776,7 @@
         <li><a href="#about" data-en="About">เกี่ยวกับผม</a></li>
         <li><a href="#skills" data-en="Skills">ทักษะ</a></li>
         <li><a href="#work" data-en="Work">ผลงาน</a></li>
+        <li><a href="#automation">Automation</a></li>
         <li><a href="#reels" data-reels-link hidden>Reels</a></li>
       </ul>
       <div class="lang" role="group" aria-label="ภาษา / Language">
@@ -1105,6 +1117,77 @@
   </div>
 </section>
 
+<!-- ===== Automation ===== -->
+<section id="automation" class="numbered">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-num">04</div>
+      <h2>Automation</h2>
+    </div>
+    <div class="work-grid">
+      <article class="work-card reveal">
+        <div class="work-body">
+          <div class="auto-meta"><span>Make · Gmail · LINE OA</span><span data-en="In production">ใช้งานจริง</span></div>
+          <h3 data-en="US economic news across four channels">กระจายข่าวเศรษฐกิจสหรัฐฯ ไป 4 ช่องทาง</h3>
+          <p data-en="On 15 Dec 2026, the system automatically delivered the US Producer Price Index (PPI) release to LINE, Facebook, Instagram and TikTok.">วันที่ 15 ธ.ค. 2026 ระบบส่งข่าวดัชนีราคาผู้ผลิต (PPI) ของสหรัฐฯ ไปยัง LINE, Facebook, Instagram และ TikTok ครบทั้ง 4 ช่องทางโดยอัตโนมัติ</p>
+          <details class="work-details">
+            <summary data-en="How it works">ดูวิธีทำงาน</summary>
+            <p data-en="I used Gmail filters to route AI summaries and cover images to Make. A separate LINE route keeps the other three channels running if LINE fails. A test keyword in the subject prevents publication.">ผมตั้งตัวกรอง Gmail ให้ส่งข่าวที่ AI สรุปพร้อมภาพปกเข้า Make แล้วแยกการส่ง LINE ออกจากการโพสต์บนโซเชียล ถ้า LINE ขัดข้อง อีก 3 ช่องทางยังโพสต์ได้ ส่วนอีเมลที่มีคำว่า “ทดสอบ” ในหัวข้อจะไม่ส่งออกจริง</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="work-card reveal">
+        <div class="work-body">
+          <div class="auto-meta"><span>n8n · Google Drive · Sheets</span><span data-en="In production">ใช้งานจริง</span></div>
+          <h3 data-en="One queue for three platforms">จัดคิวโพสต์จากชีตเดียว</h3>
+          <p data-en="The YES Finance team uploads media to Drive, writes one caption in Sheets and selects Facebook, Instagram or TikTok from the same row.">ทีม YES Finance วางไฟล์ใน Google Drive ใส่แคปชันครั้งเดียวใน Google Sheets แล้วเลือกโพสต์ลง Facebook, Instagram หรือ TikTok ได้จากแถวเดียวกัน</p>
+          <details class="work-details">
+            <summary data-en="How it works">ดูวิธีทำงาน</summary>
+            <p data-en="I set n8n to check the queue every five minutes, publish videos, photos or albums via Meta Graph API and Zernio, and flag any failed channels in the sheet.">ผมตั้งให้ n8n ตรวจคิวทุก 5 นาที ส่งคลิป รูป หรืออัลบั้มผ่าน Meta Graph API และ Zernio แล้วบันทึกผลกลับลงชีต ถ้าโพสต์ไม่ครบ ทีมจะเห็นว่าช่องทางไหนมีปัญหา</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="work-card reveal">
+        <div class="work-body">
+          <div class="auto-meta"><span>n8n · Zernio</span><span data-en="In production">ใช้งานจริง</span></div>
+          <h3 data-en="Schedule posts with the computer off">ตั้งเวลาโพสต์โดยไม่ต้องเปิดคอมทิ้งไว้</h3>
+          <p data-en="The team can schedule posts 15 minutes to 29 days ahead. After nine successful simulations, the team scheduled its first live album on 16 Dec 2026.">ทีมตั้งเวลาได้ล่วงหน้า 15 นาทีถึง 29 วัน ระบบผ่านการทดสอบจำลอง 9 กรณี และทีมเริ่มตั้งเวลาอัลบั้มจริงเมื่อ 16 ธ.ค. 2026</p>
+          <details class="work-details">
+            <summary data-en="How it works">ดูวิธีทำงาน</summary>
+            <p data-en="I separated scheduled and immediate posts to prevent duplicates. Once Facebook or Zernio accepts a post, the sheet marks it as scheduled and the computer can be turned off.">ผมแยกคิวตั้งเวลาออกจากคิวโพสต์ทันทีเพื่อป้องกันการโพสต์ซ้ำ เมื่อ Facebook หรือ Zernio รับงานแล้ว ชีตจะแสดงสถานะ “ตั้งเวลาแล้ว” จากนั้นปิดคอมได้</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="work-card reveal">
+        <div class="work-body">
+          <div class="auto-meta"><span>Meta Business · Graph API</span><span data-en="In production">ใช้งานจริง</span></div>
+          <h3 data-en="Meta access and recovery">จัดการสิทธิ์และกู้คืนระบบโพสต์</h3>
+          <p data-en="When Meta suspended API access, I restored publishing the same day by verifying the developer account and documented the recovery steps for the team.">เมื่อ Meta ระงับการเข้าถึง API ผมยืนยันบัญชีนักพัฒนาจนระบบกลับมาโพสต์ได้ภายในวันเดียว และเขียนคู่มือกู้คืนให้ทีม</p>
+          <details class="work-details">
+            <summary data-en="How it works">ดูวิธีทำงาน</summary>
+            <p data-en="I configured a System User for publishing, switched the app to Live mode and enabled two-factor authentication. The team can start troubleshooting from the notes in the queue.">ผมตั้งค่า System User สำหรับงานโพสต์ เปิดใช้งานแอปในโหมด Live และเปิดการยืนยันตัวตนสองขั้นตอน ทีมดูหมายเหตุในชีตเพื่อเริ่มตรวจสอบปัญหาได้</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="work-card reveal">
+        <div class="work-body">
+          <div class="auto-meta"><span>n8n · MILL TIMES</span><span data-en="Simulation only">ทดสอบจำลอง</span></div>
+          <h3 data-en="Starter kit for new pages">ชุดต้นแบบสำหรับเปิดเพจใหม่</h3>
+          <p data-en="I prepared a kit for MILL TIMES that passed three simulations. It has yet to be deployed on the page.">ผมเตรียมชุดต้นแบบให้ MILL TIMES ผ่านการทดสอบจำลอง 3 รูปแบบ ยังไม่ได้ติดตั้งใช้งานจริงบนเพจ</p>
+          <details class="work-details">
+            <summary data-en="Kit contents">ดูสิ่งที่อยู่ในชุด</summary>
+            <p data-en="The kit includes an n8n workflow for videos and albums, a sample queue and a Thai guide to changing accounts and page names, with an optional YouTube section.">ชุดนี้มีไฟล์ n8n สำหรับโพสต์คลิปและอัลบั้ม ชีตคิวโพสต์ตัวอย่าง และคู่มือภาษาไทยที่อธิบายวิธีเปลี่ยนบัญชีและชื่อเพจทีละขั้น พร้อมส่วนเสริมสำหรับ YouTube</p>
+          </details>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ===== Reels embeds (hidden until REELS has data) ===== -->
 <section id="reels" class="numbered" hidden>
   <div class="container">
@@ -1121,7 +1204,7 @@
   <div class="container">
     <div class="contact-card reveal">
       <div class="section-head">
-        <div class="section-num">04</div>
+        <div class="section-num">05</div>
         <h2 data-en="Contact">ติดต่อ</h2>
       </div>
       <div class="contact-actions" id="contact-actions">
@@ -1473,7 +1556,7 @@ const WORK_IMAGES = {
   if ("IntersectionObserver" in window) {
     const mark = (id) => links.forEach((a) => (a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
     const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) mark(e.target.id); }), { rootMargin: "-45% 0px -50% 0px" });
-    ["about", "skills", "work", "reels", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+    ["about", "skills", "work", "automation", "reels", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
     new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) mark("none"); }), { rootMargin: "-45% 0px -50% 0px" }).observe($("#top"));
   }
 
